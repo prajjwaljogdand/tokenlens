@@ -1,0 +1,47 @@
+{
+  "name": "token-insight-api",
+  "version": "1.0.0",
+  "description": "Token Insight & Analytics API",
+  "main": "dist/server.js",
+  "scripts": {
+    "test": "jest --runInBand",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "nodemon --watch src --ext ts --exec ts-node src/server.ts",
+    "test:watch": "jest --watch",
+    "lint": "tsc --noEmit",
+    "start:pm2": "pm2-runtime ecosystem.config.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.13.6",
+    "bignumber.js": "^10.0.2",
+    "cors": "^2.8.6",
+    "decimal.js": "^10.6.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "openai": "^6.27.0",
+    "pino": "^10.3.1",
+    "pino-http": "^11.0.0",
+    "redis": "^5.11.0",
+    "viem": "^2.47.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "@types/supertest": "^7.2.0",
+    "eslint": "^10.0.3",
+    "jest": "^30.3.0",
+    "nodemon": "^3.1.14",
+    "pm2": "^6.0.14",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
