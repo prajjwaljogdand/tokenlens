@@ -7,6 +7,12 @@ const EnvSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(3000),
   APP_VERSION: z.string().default("1.0.0"),
+  REDIS_URL: z.string().url().default("redis://localhost:6379"),
+  COINGECKO_BASE_URL: z.string().url().default("https://api.coingecko.com/api/v3"),
+  OPENAI_API_KEY: z.string().optional(),
+  OPENAI_MODEL: z.string().default("gpt-4o-mini"),
+  REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
+  CACHE_INSIGHT_TTL_SECONDS: z.coerce.number().int().positive().default(3600),
   PINO_LOG_LEVEL: z.string().default("info")
 });
 
