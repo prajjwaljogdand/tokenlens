@@ -1,4 +1,6 @@
 import { env } from "../config/env";
+import { ERROR_CODE } from "../constants/errors";
+import { HTTP_STATUS } from "../constants/http";
 import { getOpenAiClient } from "../config/ai";
 import { ApiError } from "../types/api.types";
 import { AiInsight } from "../types/token.types";
@@ -26,7 +28,7 @@ class AiService {
 
       const content = response.choices?.[0]?.message?.content;
       if (!content) {
-        throw new ApiError(502, "OpenAI returned empty response", "AI_EMPTY_RESPONSE");
+        throw new ApiError(HTTP_STATUS.BAD_GATEWAY, "OpenAI returned empty response", ERROR_CODE.AI_ERROR);
       }
 
       return parseAiInsight(content);
@@ -34,7 +36,7 @@ class AiService {
       if (error instanceof ApiError) {
         throw error;
       }
-      throw new ApiError(502, "Failed to generate AI insight", "AI_SERVICE_ERROR", error);
+      throw new ApiError(HTTP_STATUS.BAD_GATEWAY, "Failed to generate AI insight", ERROR_CODE.AI_ERROR, error);
     }
   }
 }

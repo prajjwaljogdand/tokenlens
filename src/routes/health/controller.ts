@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { env } from "../../config/env";
+import { HTTP_STATUS } from "../../constants/http";
 import { HealthResponse } from "../../types/api.types";
 
 export const getHealth = (_req: Request, res: Response): void => {
@@ -8,5 +9,5 @@ export const getHealth = (_req: Request, res: Response): void => {
     status: "ok",
     version: env.APP_VERSION
   };
-  res.status(200).json(response);
+  res.status(HTTP_STATUS.OK).json(response);
 };

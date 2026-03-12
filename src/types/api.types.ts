@@ -1,4 +1,5 @@
 import { ZodTypeAny } from "zod";
+import { ERROR_CODE } from "../constants/errors";
 
 export interface ValidationSchemas {
   body?: ZodTypeAny;
@@ -28,7 +29,7 @@ export class ApiError extends Error {
   public constructor(
     statusCode: number,
     message: string,
-    code = "API_ERROR",
+    code: string = ERROR_CODE.API_ERROR,
     details?: unknown
   ) {
     super(message);

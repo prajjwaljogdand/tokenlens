@@ -1,5 +1,7 @@
 import axios, { AxiosInstance } from "axios";
 import { env } from "../config/env";
+import { ERROR_CODE } from "../constants/errors";
+import { HTTP_STATUS } from "../constants/http";
 import { ApiError } from "../types/api.types";
 import { TokenMarketData } from "../types/token.types";
 
@@ -64,7 +66,12 @@ class CoingeckoService {
         prices
       };
     } catch (error) {
-      throw new ApiError(502, "Failed to fetch token data from CoinGecko", "COINGECKO_ERROR", error);
+      throw new ApiError(
+        HTTP_STATUS.BAD_GATEWAY,
+        "Failed to fetch token data from CoinGecko",
+        ERROR_CODE.EXTERNAL_SERVICE_ERROR,
+        error
+      );
     }
   }
 }

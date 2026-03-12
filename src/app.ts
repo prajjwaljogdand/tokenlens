@@ -3,6 +3,8 @@ import express, { NextFunction, Request, Response } from "express";
 import pino from "pino";
 import pinoHttp from "pino-http";
 import { env } from "./config/env";
+import { ERROR_CODE } from "./constants/errors";
+import { HTTP_STATUS } from "./constants/http";
 import healthRoutes from "./routes/health";
 
 import { errorHandler } from "./middleware/errorHandler";
@@ -22,7 +24,7 @@ app.use("/api", healthRoutes);
 
 
 app.use((_req: Request, _res: Response, next: NextFunction) => {
-  next(new ApiError(404, "Route not found", "NOT_FOUND"));
+  next(new ApiError(HTTP_STATUS.NOT_FOUND, "Route not found", ERROR_CODE.NOT_FOUND));
 });
 
 app.use(errorHandler);

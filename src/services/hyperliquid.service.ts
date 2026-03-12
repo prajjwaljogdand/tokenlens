@@ -1,6 +1,8 @@
 import axios, { AxiosInstance } from "axios";
 import Decimal from "decimal.js";
 import { env } from "../config/env";
+import { ERROR_CODE } from "../constants/errors";
+import { HTTP_STATUS } from "../constants/http";
 import { ApiError } from "../types/api.types";
 import {
   HyperliquidFill,
@@ -38,7 +40,12 @@ class HyperliquidService {
       const response = await this.client.post<T>("/info", payload);
       return response.data;
     } catch (error) {
-      throw new ApiError(502, "HyperLiquid API request failed", "HYPERLIQUID_API_ERROR", error);
+      throw new ApiError(
+        HTTP_STATUS.BAD_GATEWAY,
+        "HyperLiquid API request failed",
+        ERROR_CODE.EXTERNAL_SERVICE_ERROR,
+        error
+      );
     }
   }
 
@@ -227,10 +234,14 @@ class HyperliquidService {
     const endDate = createUtcDate(end);
 
     if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
-      throw new ApiError(400, "Invalid start or end date", "INVALID_DATE");
+      throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Invalid start or end date", ERROR_CODE.VALIDATION_ERROR);
     }
     if (startDate > endDate) {
-      throw new ApiError(400, "start date must be before or equal to end date", "INVALID_DATE_RANGE");
+      throw new ApiError(
+        HTTP_STATUS.BAD_REQUEST,
+        "start date must be before or equal to end date",
+        ERROR_CODE.VALIDATION_ERROR
+      );
     }
 
     const { startMs: rangeStartMs } = dayBounds(startDate);

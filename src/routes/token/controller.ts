@@ -1,5 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { env } from "../../config/env";
+import { ERROR_CODE } from "../../constants/errors";
+import { HTTP_STATUS } from "../../constants/http";
 import { ApiError } from "../../types/api.types";
 import { TokenInsightRequest, TokenInsightResponse } from "../../types/token.types";
 import { aiService } from "../../services/ai.service";
@@ -25,7 +27,7 @@ export const postTokenInsight = async (
 
     const cached = await cacheService.getJson<CachedInsight>(cacheKey);
     if (cached) {
-      res.status(200).json(cached.response);
+      res.status(HTTP_STATUS.OK).json(cached.response);
       return;
     }
 
@@ -57,12 +59,19 @@ export const postTokenInsight = async (
       env.CACHE_INSIGHT_TTL_SECONDS
     );
 
-    res.status(200).json(response);
+    res.status(HTTP_STATUS.OK).json(response);
   } catch (error) {
     if (error instanceof ApiError) {
       next(error);
       return;
     }
-    next(new ApiError(500, "Failed to process token insight request", "TOKEN_INSIGHT_ERROR", error));
+    next(
+      new ApiError(
+        HTTP_STATUS.INTERNAL_SERVER_ERROR,
+        "Failed to process token insight request",
+        ERROR_CODE.INTERNAL_SERVER_ERROR,
+        error
+      )
+    );
   }
 };
