@@ -10,7 +10,9 @@
     "dev": "nodemon --watch src --ext ts --exec ts-node src/server.ts",
     "test:watch": "jest --watch",
     "lint": "tsc --noEmit",
-    "start:pm2": "pm2-runtime ecosystem.config.js"
+    "start:pm2": "pm2-runtime ecosystem.config.js",
+    "prepush": "yarn build",
+    "lint-staged": "lint-staged"
   },
   "keywords": [],
   "author": "",
@@ -39,10 +41,17 @@
     "@types/supertest": "^7.2.0",
     "eslint": "^10.0.3",
     "jest": "^30.3.0",
+    "lint-staged": "^16.3.3",
     "nodemon": "^3.1.14",
+    "prettier": "^3.8.1",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "src/**/*.{js,ts}": "prettier --write --ignore-unknown",
+    "tests/**/*.{js,ts}": "prettier --write --ignore-unknown",
+    "*.{md}": "prettier --write --ignore-unknown"
   }
 }
