@@ -1,5 +1,5 @@
 {
-  "name": "token-insight-api",
+  "name": "tokenlens",
   "version": "1.0.0",
   "description": "Token Insight & Analytics API",
   "main": "dist/server.js",
@@ -26,6 +26,7 @@
     "openai": "^6.27.0",
     "pino": "^10.3.1",
     "pino-http": "^11.0.0",
+    "pm2": "^6.0.14",
     "redis": "^5.11.0",
     "viem": "^2.47.2",
     "zod": "^4.3.6"
@@ -33,12 +34,12 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
     "@types/node": "^25.5.0",
     "@types/supertest": "^7.2.0",
     "eslint": "^10.0.3",
     "jest": "^30.3.0",
     "nodemon": "^3.1.14",
-    "pm2": "^6.0.14",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
